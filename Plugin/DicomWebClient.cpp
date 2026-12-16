@@ -316,7 +316,7 @@ public:
     StopInternal(reason);
   }
 
-  virtual void Reset() ORTHANC_OVERRIDE ORTHANC_FINAL
+  virtual void Reset() ORTHANC_OVERRIDE
   {
     boost::mutex::scoped_lock lock(mutex_);
 
@@ -846,6 +846,17 @@ public:
     headers_["Accept"] = "application/dicom+json";
     headers_["Expect"] = "";
     headers_["Content-Type"] = "multipart/related; type=\"application/dicom\"; boundary=" + boundary_;
+  }
+
+  virtual void Reset() ORTHANC_OVERRIDE
+  {
+    SingleFunctionJob::Reset();
+
+    boost::mutex::scoped_lock lock(mutex_);
+
+    // When the job is resubmitted, restart from the first instance
+    position_ = 0;
+    networkSize_ = 0;
   }
 
   void SetDebug(bool debug)

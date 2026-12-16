@@ -9,7 +9,7 @@ Pending changes in the mainline
   POSSIBLE BREAKING CHANGE: if Orthanc is accessed via a domain name, make sure to either
   define "Host" or "AllowedHosts" in the "DicomWeb" configuration section.
   If Orthanc is accessed via "localhost" or "127.0.0.1", there is no need to configure them.
-
+* Fixed resubmit of failed DicomWebStowClient jobs by making sure they restart from the beginning.
 
 
 Version 1.24 (2026-08-19)
