@@ -589,6 +589,7 @@ private:
   std::vector<std::string>     instances_;
   OrthancPlugins::HttpHeaders  headers_;
   std::string                  boundary_;
+  Json::Value                  resourcesForJobContent_;
   size_t                       position_;
   Action                       action_;
   size_t                       networkSize_;
@@ -810,6 +811,7 @@ public:
     SingleFunctionJob("DicomWebStowClient"),
     serverName_(serverName),
     headers_(headers),
+    resourcesForJobContent_(resourcesForJobContent),
     position_(0),
     action_(Action_None),
     networkSize_(0),
@@ -852,11 +854,17 @@ public:
   {
     SingleFunctionJob::Reset();
 
-    boost::mutex::scoped_lock lock(mutex_);
+    // restore the content that has just been reset
+    SetContent("Resources", resourcesForJobContent_);
+    SetContent("Server", serverName_);
 
-    // When the job is resubmitted, restart from the first instance
-    position_ = 0;
-    networkSize_ = 0;
+    {
+      boost::mutex::scoped_lock lock(mutex_);
+
+      // When the job is resubmitted, restart from the first instance
+      position_ = 0;
+      networkSize_ = 0;
+    }
   }
 
   void SetDebug(bool debug)
