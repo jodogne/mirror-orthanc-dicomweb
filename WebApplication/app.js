@@ -16,8 +16,8 @@ var MAX_RESULTS = 100;
  **/
 var DEFAULT_PREVIEW = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQAAAAA3bvkkAAAACklEQVQI12NoAAAAggCB3UNq9AAAAABJRU5ErkJggg==';
 
-var app = new Vue({
-  el: '#app',
+var app = Vue.createApp({
+  compilerOptions: { whitespace: 'preserve' },  // Keep spacing between buttons, as in Vue.js 2.x
   computed: {
     studiesCount() {
       return this.studies.length
@@ -26,7 +26,7 @@ var app = new Vue({
       return this.series.length
     }
   },
-  data: {
+  data: () => ({
     orthancApiRoot: '../../../',
     previewFailure: true,
     preview: DEFAULT_PREVIEW,
@@ -84,7 +84,7 @@ var app = new Vue({
     seriesTags: [ ],
     scrollToSeries: false,
     scrollToStudies: false
-  },
+  }),
   mounted: () => {
     axios
       .get('../../servers?expand')
@@ -185,7 +185,7 @@ var app = new Vue({
     },
     Clear: function() {
       app.lookup = {};
-      currentStudy = null;
+      app.currentStudy = null;
       app.showSeries = false;
       app.showStudies = false;
       if (app.servers.length == 0) {
@@ -357,4 +357,4 @@ var app = new Vue({
       }
     })
   }
-});
+}).mount('#app');

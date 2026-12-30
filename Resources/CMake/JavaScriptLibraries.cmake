@@ -26,10 +26,15 @@ DownloadPackage(
   "${BASE_URL}/bootstrap-5.3.3.zip"
   "${CMAKE_CURRENT_BINARY_DIR}/bootstrap-5.3.3")
 
+# Starting with version 3.0, Vue.js no longer provides a file named
+# "vue.min.js". The file "vue.min.js" is a renamed copy of
+# "package/dist/vue.global.prod.js" (Vue.js 3.5.48, production build
+# including the template compiler), extracted from the official npm
+# package: https://registry.npmjs.org/vue/-/vue-3.5.48.tgz
 DownloadPackage(
-  "8242afdc5bd44105d9dc9e6535315484"
-  "${BASE_URL}/dicom-web/vuejs-2.6.10.tar.gz"
-  "${CMAKE_CURRENT_BINARY_DIR}/vue-2.6.10")
+  "08d3e9f5e3b20f4da5a82d5ce9f811fc"
+  "${BASE_URL}/dicom-web/vue-3.5.48.tgz"
+  "${CMAKE_CURRENT_BINARY_DIR}/package")
 
 DownloadPackage(
   "3e2b4e1522661f7fcf8ad49cb933296c"
@@ -78,7 +83,7 @@ file(COPY
   ${CMAKE_CURRENT_BINARY_DIR}/axios-0.19.0/dist/axios.min.js
   ${CMAKE_CURRENT_BINARY_DIR}/axios-0.19.0/dist/axios.min.map
   ${CMAKE_CURRENT_BINARY_DIR}/bootstrap-5.3.3/dist/js/bootstrap.min.js
-  ${CMAKE_CURRENT_BINARY_DIR}/vue-2.6.10/dist/vue.min.js
+  ${CMAKE_CURRENT_BINARY_DIR}/package/dist/vue.global.prod.js
   DESTINATION
   ${JAVASCRIPT_LIBS_DIR}/js
   )
